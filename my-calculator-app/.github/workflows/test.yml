@@ -1,0 +1,40 @@
+# 🤖 This is your GitHub Actions workflow file
+# It tells GitHub: "Every time someone pushes code, run these steps automatically"
+
+name: ✅ Run Tests on Every Push
+
+# 👇 TRIGGER: When should this run?
+on:
+  push:
+    branches: [ main, master ]     # Runs when you push to main branch
+  pull_request:
+    branches: [ main, master ]     # Runs when someone creates a pull request
+
+# 👇 JOBS: What tasks should run?
+jobs:
+  test:
+    name: 🧪 Run Calculator Tests
+    runs-on: ubuntu-latest          # Use a fresh Linux computer in the cloud
+
+    steps:
+      # Step 1: Download your code onto the cloud computer
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v3
+
+      # Step 2: Install Node.js (our programming language runtime)
+      - name: ⚙️ Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'         # Use Node.js version 18
+
+      # Step 3: Install project dependencies (like Jest for testing)
+      - name: 📦 Install Dependencies
+        run: npm install
+
+      # Step 4: Run all the tests!
+      - name: 🧪 Run Tests
+        run: npm test
+
+      # Step 5: Show a success message
+      - name: 🎉 All Tests Passed!
+        run: echo "All tests passed successfully! Your code is good to go."

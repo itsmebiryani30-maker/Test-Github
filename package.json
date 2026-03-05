@@ -1,0 +1,13 @@
+{
+  "name": "my-calculator-app",
+  "version": "1.0.0",
+  "description": "A simple calculator app to test GitHub Actions",
+  "main": "src/calculator.js",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
